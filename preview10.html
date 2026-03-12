@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Competitor — Rajasthan Exam Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--navy:#0d1b3e;--navy2:#1a3a7c;--blue:#2979FF;--green:#00A843;--gold:#FFB300;--red:#cc2200;--purple:#5533cc;--bg:#fff;--bg2:#f0f4fa;--card:#fff;--border:#d0daea;--text:#0d1b3e;--muted:#4a5a7a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Hind',sans-serif;background:#fff;color:var(--navy);overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:#f0f4fa;}::-webkit-scrollbar-thumb{background:var(--navy);border-radius:3px;}
+/* TOP BAR */
+.topbar{background:linear-gradient(90deg,var(--navy),var(--navy2));padding:6px 20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#fff;font-weight:600;}
+.topbar a{color:#fff;text-decoration:none;margin:0 8px;}
+.ticker{overflow:hidden;flex:1;margin:0 20px;}
+.ticker-inner{display:inline-block;white-space:nowrap;animation:ticker 30s linear infinite;}
+@keyframes ticker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+/* HEADER */
+header{background:#fff;border-bottom:3px solid var(--navy);position:sticky;top:0;z-index:1000;box-shadow:0 4px 20px rgba(13,27,62,.12);}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 30px;flex-wrap:wrap;gap:10px;}
+.logo{font-family:'Baloo Bhaijaan 2',cursive;text-decoration:none;line-height:1.1;}
+.logo .l1{font-size:24px;font-weight:800;color:#0d1b3e;}
+.logo .l2{font-size:12px;font-weight:700;color:#1a3a7c;letter-spacing:3px;}
+.nav-links{display:flex;gap:5px;list-style:none;flex-wrap:wrap;}
+.nav-links a{color:var(--navy);text-decoration:none;padding:7px 14px;border-radius:8px;font-size:14px;font-weight:600;transition:all .2s;}
+.nav-links a:hover,.nav-links a.active{background:var(--navy);color:#fff;}
+.nav-actions{display:flex;gap:10px;}
+/* BUTTONS */
+.btn{padding:8px 18px;border-radius:8px;border:none;cursor:pointer;font-family:'Hind',sans-serif;font-weight:600;font-size:14px;transition:all .2s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy);}
+.btn-outline:hover{background:var(--navy);color:#fff;}
+.btn-primary{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;font-weight:700;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,27,62,.3);}
+.btn-green{background:var(--green);color:#fff;}
+/* HERO */
+.hero{background:linear-gradient(135deg,#f0f4fa 0%,#e8eef8 100%);padding:70px 30px 50px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at center,rgba(13,27,62,.06) 0%,transparent 60%);animation:pulse 4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(13,27,62,.08);border:1px solid rgba(13,27,62,.2);padding:6px 16px;border-radius:20px;font-size:13px;color:var(--navy);margin-bottom:20px;position:relative;z-index:1;font-weight:600;}
+.hero h1{font-family:'Baloo Bhaijaan 2',cursive;font-size:clamp(32px,5vw,58px);font-weight:800;line-height:1.2;margin-bottom:16px;position:relative;z-index:1;color:var(--navy);}
+.hero h1 span{background:linear-gradient(135deg,var(--navy),#2979FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:17px;color:var(--muted);max-width:600px;margin:0 auto 30px;line-height:1.7;position:relative;z-index:1;}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+.search-bar{display:flex;background:#fff;border:2px solid var(--border);border-radius:50px;overflow:hidden;max-width:500px;margin:24px auto 0;transition:border .2s;box-shadow:0 4px 20px rgba(13,27,62,.1);}
+.search-bar:focus-within{border-color:var(--navy);}
+.search-bar input{flex:1;background:none;border:none;padding:13px 20px;color:var(--navy);font-family:'Hind',sans-serif;font-size:14px;outline:none;}
+.search-bar button{background:linear-gradient(135deg,var(--navy),#2979FF);border:none;padding:0 22px;color:#fff;font-size:18px;cursor:pointer;}
+.stats-row{display:flex;justify-content:center;gap:40px;margin-top:50px;flex-wrap:wrap;position:relative;z-index:1;}
+.stat{text-align:center;padding:20px 30px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 2px 12px rgba(13,27,62,.08);}
+.stat-num{font-family:'Baloo Bhaijaan 2',cursive;font-size:32px;font-weight:800;color:var(--navy);}
+.stat-label{font-size:13px;color:var(--muted);margin-top:4px;}
+/* SECTIONS */
+section{padding:60px 30px;}
+.section-header{text-align:center;margin-bottom:40px;}
+.section-header h2{font-family:'Baloo Bhaijaan 2',cursive;font-size:clamp(24px,4vw,38px);font-weight:700;margin-bottom:10px;}
+.section-header h2 span{color:#2979FF;}
+.section-header p{color:var(--muted);font-size:15px;max-width:500px;margin:0 auto;}
+.section-line{width:60px;height:4px;background:linear-gradient(90deg,var(--navy),#2979FF);border-radius:2px;margin:12px auto 0;}
+.max-w{max-width:1200px;margin:0 auto;}
+/* QUIZ */
+#quiz{background:linear-gradient(135deg,#e8eef8,#dce6f5);}
+.quiz-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;margin:0;}
+.quiz-q{font-size:17px;font-weight:600;margin-bottom:20px;line-height:1.5;}
+.quiz-options{display:grid;gap:10px;}
+.quiz-opt{padding:13px 18px;background:var(--bg2);border:2px solid var(--border);border-radius:10px;cursor:pointer;transition:all .2s;font-size:14px;display:flex;align-items:center;gap:10px;}
+.quiz-opt:hover{border-color:var(--navy);background:rgba(13,27,62,.06);}
+.quiz-opt.correct{border-color:var(--green);background:rgba(0,168,67,.1);}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(204,34,0,.08);}
+.quiz-explanation{display:none;margin-top:14px;padding:14px 16px;background:linear-gradient(135deg,rgba(13,27,62,.05),rgba(41,121,255,.08));border:1px solid rgba(13,27,62,.15);border-left:4px solid var(--navy);border-radius:10px;font-size:13px;color:var(--navy);line-height:1.7;}
+.quiz-explanation .exp-title{font-weight:700;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.opt-label{width:28px;height:28px;background:#dce6f5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;}
+.quiz-footer{margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.progress-bar{height:4px;background:#dce6f5;border-radius:2px;margin-top:16px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--navy),#2979FF);border-radius:2px;transition:width .3s;}
+.subject-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;cursor:pointer;transition:all .2s;font-size:13px;font-weight:500;color:var(--navy);margin-bottom:4px;border:1px solid transparent;}
+.subject-item:hover{background:#f0f4fa;border-color:#d0daea;}
+.active-subject{background:linear-gradient(135deg,#0d1b3e,#1a3a7c) !important;color:#fff !important;border-color:transparent !important;}
+.active-subject .subj-count{color:rgba(255,255,255,.7) !important;}
+.subj-count{font-size:10px;color:var(--muted);background:#f0f4fa;padding:2px 7px;border-radius:10px;white-space:nowrap;font-weight:600;}
+/* PDF STORE */
+#pdf-store{background:var(--bg2);}
+.pdf-card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .3s;display:flex;flex-direction:column;}
+.pdf-card:hover{transform:translateY(-5px);border-color:var(--navy);box-shadow:0 10px 40px rgba(13,27,62,.15);}
+.pdf-thumb{height:160px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.pdf-thumb-icon{font-size:50px;z-index:1;}
+.pdf-badge{position:absolute;top:10px;right:10px;background:var(--navy);color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.pdf-body{padding:18px;flex:1;display:flex;flex-direction:column;}
+.pdf-body h3{font-size:16px;font-weight:700;margin-bottom:6px;line-height:1.4;}
+.pdf-body p{font-size:12px;color:var(--muted);margin-bottom:12px;flex:1;}
+.pdf-price{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.price-current{font-family:'Baloo Bhaijaan 2',cursive;font-size:22px;font-weight:800;color:var(--green);}
+.price-old{font-size:14px;color:var(--muted);text-decoration:line-through;}
+.price-off{font-size:11px;font-weight:700;color:var(--navy);}
+.tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin:2px;}
+.tag-blue{background:rgba(41,121,255,.15);color:var(--navy2);}
+.tag-orange{background:rgba(255,107,0,.15);color:#E85D00;}
+.tag-green{background:rgba(0,200,83,.15);color:var(--green);}
+.tag-purple{background:rgba(85,51,204,.15);color:var(--purple);}
+.tab-nav{display:flex;gap:6px;margin-bottom:24px;background:#f0f4fa;border:1px solid var(--border);padding:6px;border-radius:12px;overflow-x:auto;}
+.tab-btn{padding:9px 18px;border-radius:8px;border:none;background:none;color:var(--muted);font-family:'Hind',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.tab-btn.active{background:var(--navy);color:#fff;}
+/* CURRENT AFFAIRS */
+.ca-item{display:flex;gap:14px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;transition:all .2s;cursor:pointer;text-decoration:none;color:var(--text);}
+.ca-item:hover{border-color:var(--navy);transform:translateX(5px);}
+.ca-date{background:linear-gradient(135deg,var(--navy),#2979FF);color:#fff;padding:6px 10px;border-radius:8px;text-align:center;min-width:50px;font-family:'Baloo Bhaijaan 2',cursive;font-weight:700;font-size:14px;}
+.ca-content h4{font-size:14px;font-weight:600;margin-bottom:4px;}
+.ca-content p{font-size:12px;color:var(--muted);}
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.active{display:flex;}
+.modal{background:#fff;border:1px solid var(--border);border-radius:20px;max-width:520px;width:100%;overflow:hidden;animation:slideUp .3s ease;}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-header{background:linear-gradient(135deg,var(--navy),var(--navy2));padding:20px 24px;display:flex;justify-content:space-between;align-items:center;}
+.modal-header h3{font-family:'Baloo Bhaijaan 2',cursive;font-size:20px;color:#fff;font-weight:800;}
+.modal-close{background:none;border:none;font-size:22px;cursor:pointer;color:#fff;}
+.modal-body{padding:24px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--muted);}
+.form-group input,.form-group select{width:100%;padding:11px 14px;background:#f0f4fa;border:1px solid var(--border);border-radius:8px;color:var(--navy);font-family:'Hind',sans-serif;font-size:14px;outline:none;transition:border .2s;}
+.form-group input:focus,.form-group select:focus{border-color:var(--navy);}
+.upi-box{background:#f0f4fa;border:2px dashed var(--navy);border-radius:12px;padding:20px;text-align:center;margin:16px 0;}
+.upi-id{font-size:18px;font-weight:700;color:var(--navy);font-family:monospace;letter-spacing:1px;}
+/* TESTIMONIALS */
+.testi-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;transition:all .3s;box-shadow:0 2px 12px rgba(13,27,62,.06);}
+.testi-card:hover{border-color:var(--navy);}
+.testi-stars{color:var(--gold);font-size:14px;margin-bottom:10px;}
+.testi-text{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.testi-user{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#2979FF);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:16px;}
+/* FREE RESOURCES */
+.resource-item{display:flex;align-items:center;gap:14px;padding:14px;background:#fff;border:1px solid var(--border);border-radius:10px;transition:all .2s;cursor:pointer;box-shadow:0 2px 8px rgba(13,27,62,.06);}
+.resource-item:hover{border-color:var(--navy);}
+.resource-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.resource-free{margin-left:auto;background:rgba(0,168,67,.12);color:var(--green);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+/* FOOTER */
+footer{background:var(--navy);border-top:3px solid #2979FF;padding:50px 30px 20px;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:30px;max-width:1200px;margin:0 auto 30px;}
+.footer-col h4{font-family:'Baloo Bhaijaan 2',cursive;font-size:16px;font-weight:700;color:#fff;margin-bottom:14px;}
+.footer-col a{display:block;color:rgba(255,255,255,.6);text-decoration:none;font-size:13px;margin-bottom:8px;transition:color .2s;}
+.footer-col a:hover{color:#fff;}
+.footer-col p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.7;}
+.social-link{width:36px;height:36px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);text-decoration:none;font-size:16px;transition:all .2s;margin-right:8px;margin-top:12px;}
+.social-link:hover{background:#2979FF;color:#fff;border-color:#2979FF;}
+.footer-bottom{text-align:center;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;color:rgba(255,255,255,.5);max-width:1200px;margin:0 auto;}
+/* FLOAT */
+.float-wa{position:fixed;bottom:30px;right:30px;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;text-decoration:none;box-shadow:0 6px 20px rgba(37,211,102,.4);z-index:999;animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float-wa:hover{transform:scale(1.1) !important;animation:none;}
+/* NOTICE BAR */
+.notice-bar{background:rgba(13,27,62,.06);border:1px solid rgba(13,27,62,.2);border-radius:10px;padding:14px 20px;display:flex;align-items:center;gap:12px;margin-bottom:30px;}
+/* GRID */
+.grid{display:grid;gap:20px;}
+.grid-2{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));}
+.grid-3{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));}
+/* MOBILE */
+@media(max-width:768px){.nav-links{display:none;}.top-right{display:none;}.stats-row{gap:15px;}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ===== ADMIN PANEL STYLES ===== */
+#sc-admin-overlay{
+  display:none;
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.88);
+  z-index:999999;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+#sc-admin-overlay.open{display:flex;}
+#sc-login-box{background:#fff;border-radius:20px;padding:40px 32px;max-width:380px;width:100%;text-align:center;}
+#sc-dash{display:none;background:#f0f4fa;border-radius:20px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;}
+.sc-tab-content{display:none;padding:20px;}
+.sc-tab-content.sc-active{display:block;}
+.sc-inp{width:100%;padding:9px 12px;border:1px solid #ccc;border-radius:8px;font-size:13px;outline:none;box-sizing:border-box;font-family:'Hind',sans-serif;}
+.sc-inp:focus{border-color:#0d1b3e;}
+.sc-label{display:block;font-size:12px;font-weight:600;color:#555;margin-bottom:4px;}
+.sc-btn{padding:10px 20px;background:#0d1b3e;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;}
+.sc-btn:hover{background:#1a3a7c;}
+.sc-btn-green{background:#00695c;}
+.sc-btn-green:hover{background:#004d40;}
+.sc-msg{display:none;margin-top:10px;padding:10px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;font-size:13px;}
+.sc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sc-item-row{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#fff;border-radius:8px;border:1px solid #ddd;margin-bottom:6px;font-size:13px;}
+.sc-del-btn{background:#fff0f0;border:1px solid #ffcdd2;color:#c62828;padding:3px 8px;border-radius:6px;cursor:pointer;font-size:11px;}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>📞 +91 9414985831 &nbsp;|&nbsp; ✉️ strongcompetitor@gmail.com</div>
+  <div class="ticker">
+    <div class="ticker-inner" id="tickerInner">
+      🔔 RAS Pre 2024 Result Declared! &nbsp;|&nbsp; 📚 New PDF: Rajasthan GK 2025 Available! &nbsp;|&nbsp; 🎯 REET Level 2 Batch Starting! &nbsp;|&nbsp; 🏆 Free Test Series: RPSC Grade 2
+    </div>
+  </div>
+  <div class="top-right">
+    <a href="https://www.youtube.com/@strongcompetitor" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube</a>
+    <a href="https://web.telegram.org/a/#-1001287849937" target="_blank"><i class="fa-brands fa-telegram"></i> Telegram</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a href="#" class="logo"><div class="l1">STRONG</div><div class="l2">COMPETITOR</div></a>
+    <ul class="nav-links">
+      <li><a href="#" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="#quiz"><i class="fa-solid fa-layer-group"></i> Exams</a></li>
+      <li><a href="#pdf-store"><i class="fa-solid fa-file-pdf"></i> PDF Store</a></li>
+      <li><a href="#current-affairs"><i class="fa-solid fa-newspaper"></i> समसामयिक घटनाएँ</a></li>
+      <li><a href="#free"><i class="fa-solid fa-gift"></i> निःशुल्क संसाधन</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="openModal('login-modal')">Login</button>
+      <button class="btn btn-primary" onclick="openModal('register-modal')">Join Free</button>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><i class="fa-solid fa-star" style="color:var(--gold)"></i> Rajasthan's #1 Competitive Exam Portal</div>
+  <h1>Become a <span>Strong Competitor</span><br>Excel in Every Exam!</h1>
+  <p>UPSC, PCS, SSC, Bank, Railway, Police, SI, RPSC, REET, Patwar & All State Exams — Best Study Material, PDFs, Quiz & Current Affairs at one place</p>
+  <div class="hero-cta">
+    <button class="btn btn-primary" style="padding:13px 28px;font-size:16px;" onclick="openModal('register-modal')"><i class="fa-solid fa-rocket"></i> Start for Free</button>
+    <a href="#pdf-store" class="btn btn-outline" style="padding:13px 28px;font-size:16px;"><i class="fa-solid fa-file-pdf"></i> Browse PDFs</a>
+  </div>
+  <div class="search-bar"><input type="text" placeholder="Search topics, PDFs, exams..."><button><i class="fa-solid fa-search"></i></button></div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">1.2L+</div><div class="stat-label">Students Enrolled</div></div>
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Study PDFs</div></div>
+    <div class="stat"><div class="stat-num">10K+</div><div class="stat-label">Quiz Questions</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Success Rate</div></div>
+  </div>
+</section>
+
+
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="max-w">
+    <div class="section-header">
+      <h2>🎯 Exam Oriented <span>Questions</span></h2>
+      <div class="section-line"></div>
+      <p>Choose a subject and test your preparation</p>
+    </div>
+    <div style="display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start;">
+      <!-- Subject List -->
+      <div style="background:#fff;border:1px solid #d0daea;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(13,27,62,.07);">
+        <div style="background:linear-gradient(135deg,#0d1b3e,#1a3a7c);padding:16px 20px;">
+          <h3 style="color:#fff;font-family:'Baloo Bhaijaan 2',cursive;font-size:17px;margin:0;">📚 Quiz Subjects</h3>
+          <p style="color:rgba(255,255,255,.7);font-size:12px;margin:4px 0 0;">Select a subject</p>
+        </div>
+        <div id="subject-list" style="padding:10px;">
+          <div class="subject-item active-subject" onclick="selectSubject(this,'history','राजस्थान इतिहास')" data-subject="history"><span>🏛️</span><span>Rajasthan History</span><span class="subj-count" id="cnt-history">5 Qs</span></div>
+          <div class="subject-item" onclick="selectSubject(this,'geography','राजस्थान भूगोल')" data-subject="geography"><span>🗺️</span><span>Rajasthan Geography</span><span class="subj-count" id="cnt-geography">Coming Soon</span></div>
+          <div class="subject-item" onclick="selectSubject(this,'polity','राज्यव्यवस्था')" data-subject="polity"><span>⚖️</span><span>Rajasthan Polity</span><span class="subj-count" id="cnt-polity">Coming Soon</span></div>
+          <div class="subject-item" onclick="selectSubject(this,'current','करंट अफेयर्स')" data-subject="current"><span>📰</span><span>Current Affairs</span><span class="subj-count" id="cnt-current">Coming Soon</span></div>
+          <div class="subject-item" onclick="selectSubject(this,'science','सामान्य विज्ञान')" data-subject="science"><span>🔬</span><span>General Science</span><span class="subj-count" id="cnt-science">Coming Soon</span></div>
+          <div class="subject-item" onclick="selectSubject(this,'math','गणित')" data-subject="math"><span>🔢</span><span>Mathematics</span><span class="subj-count" id="cnt-math">Coming Soon</span></div>
+          <div class="subject-item" onclick="selectSubject(this,'hindi','हिंदी')" data-subject="hindi"><span>📝</span><span>Hindi</span><span class="subj-count" id="cnt-hindi">Coming Soon</span></div>
+          <div class="subject-item" onclick="selectSubject(this,'culture','कला एवं संस्कृति')" data-subject="culture"><span>🎨</span><span>Art & Culture</span><span class="subj-count" id="cnt-culture">Coming Soon</span></div>
+          <div class="subject-item" onclick="selectSubject(this,'computer','कंप्यूटर')" data-subject="computer"><span>💻</span><span>Computer</span><span class="subj-count" id="cnt-computer">Coming Soon</span></div>
+          <div class="subject-item" onclick="selectSubject(this,'reasoning','रीजनिंग')" data-subject="reasoning"><span>🧠</span><span>Reasoning</span><span class="subj-count" id="cnt-reasoning">Coming Soon</span></div>
+        </div>
+      </div>
+      <!-- Quiz Box -->
+      <div class="quiz-box">
+        <div id="quiz-content">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <span class="tag tag-orange" id="quiz-subject-tag">Rajasthan History</span>
+            <span style="font-size:12px;color:var(--muted)">Question <span id="q-num">1</span> of <span id="q-total">5</span></span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="q-progress" style="width:20%"></div></div>
+          <div class="quiz-q" id="quiz-question" style="margin-top:20px;">Loading...</div>
+          <div class="quiz-options" id="quiz-opts"></div>
+          <div class="quiz-explanation" id="quiz-exp">
+            <div class="exp-title">💡 Explanation</div>
+            <div id="quiz-exp-text"></div>
+          </div>
+          <div class="quiz-footer">
+            <span style="font-size:13px;color:var(--muted)">✅ Score: <span id="quiz-score">0</span> / <span id="quiz-done">0</span></span>
+            <button class="btn btn-primary" id="next-btn" style="display:none" onclick="nextQuestion()">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+        <div id="quiz-result" style="display:none;text-align:center;padding:40px 20px;">
+          <div style="font-size:60px;">🏆</div>
+          <h3 style="font-family:'Baloo Bhaijaan 2',cursive;font-size:28px;color:var(--navy);margin:10px 0;">Quiz Complete!</h3>
+          <p style="color:var(--muted);margin-bottom:20px;">Your Score: <strong id="final-score" style="color:var(--navy);font-size:22px;"></strong></p>
+          <button class="btn btn-primary" onclick="restartQuiz()"><i class="fa-solid fa-rotate-right"></i> Try Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PDF STORE -->
+<section id="pdf-store">
+  <div class="max-w">
+    <div class="section-header">
+      <h2>📥 PDF <span>Store</span></h2>
+      <div class="section-line"></div>
+      <p>Premium Study Material — Buy once, use forever</p>
+    </div>
+    <div class="notice-bar"><i class="fa-solid fa-shield-halved" style="color:var(--navy);font-size:18px;"></i><p><strong>100% Secure Payment</strong> — UPI, Net Banking, Cards all accepted | Instant Download Link</p></div>
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="filterPDF(this,'all')">All PDFs</button>
+      <button class="tab-btn" onclick="filterPDF(this,'RAS')">Rajasthan GK</button>
+      <button class="tab-btn" onclick="filterPDF(this,'REET')">History</button>
+      <button class="tab-btn" onclick="filterPDF(this,'Patwar')">Geography</button>
+      <button class="tab-btn" onclick="filterPDF(this,'Police')">Polity</button>
+    </div>
+    <div class="grid grid-3" id="pdf-grid">
+      <div class="pdf-card"><div class="pdf-thumb" style="background:linear-gradient(135deg,#1A0A00,#3D1C00);"><span class="pdf-badge">NEW</span><span class="pdf-thumb-icon">📘</span></div><div class="pdf-body"><h3>Rajasthan GK Complete Book 2025</h3><p>History, Geography, Polity, Art & Culture — Complete material in one PDF. Ideal for RAS, Grade 2, Patwar & all exams.</p><div class="pdf-price"><span class="price-current">₹199</span><span class="price-old">₹499</span><span class="price-off">60% OFF</span></div><button class="btn btn-primary" style="width:100%" onclick="openBuyModal('Rajasthan GK Complete Book 2025','₹199')"><i class="fa-solid fa-cart-shopping"></i> Buy Now</button></div></div>
+      <div class="pdf-card"><div class="pdf-thumb" style="background:linear-gradient(135deg,#001A0A,#003D1C);"><span class="pdf-badge" style="background:var(--green)">HOT</span><span class="pdf-thumb-icon">📗</span></div><div class="pdf-body"><h3>REET Level 2 Science Notes 2025</h3><p>Biology, Physics, Chemistry — NCERT Based + Rajasthan Board Pattern. Previous Year Questions included.</p><div class="pdf-price"><span class="price-current">₹149</span><span class="price-old">₹299</span><span class="price-off">50% OFF</span></div><button class="btn btn-primary" style="width:100%" onclick="openBuyModal('REET Level 2 Science Notes 2025','₹149')"><i class="fa-solid fa-cart-shopping"></i> Buy Now</button></div></div>
+      <div class="pdf-card"><div class="pdf-thumb" style="background:linear-gradient(135deg,#0A0020,#1C003D);"><span class="pdf-thumb-icon">📙</span></div><div class="pdf-body"><h3>Rajasthan Police Constable Full Course</h3><p>GK, Reasoning, Hindi, Math — all topics covered. 5 Mock Tests included. Latest Syllabus 2025.</p><div class="pdf-price"><span class="price-current">₹249</span><span class="price-old">₹599</span><span class="price-off">58% OFF</span></div><button class="btn btn-primary" style="width:100%" onclick="openBuyModal('Rajasthan Police Constable Full Course','₹249')"><i class="fa-solid fa-cart-shopping"></i> Buy Now</button></div></div>
+      <div class="pdf-card"><div class="pdf-thumb" style="background:linear-gradient(135deg,#1A1000,#3D2A00);"><span class="pdf-badge" style="background:#2979FF">TOP</span><span class="pdf-thumb-icon">📕</span></div><div class="pdf-body"><h3>Patwar Exam Complete Guide 2025</h3><p>Revenue Laws, Land Records, Math, Hindi — all in one place. Previous Year Questions + Answer Key.</p><div class="pdf-price"><span class="price-current">₹179</span><span class="price-old">₹399</span><span class="price-off">55% OFF</span></div><button class="btn btn-primary" style="width:100%" onclick="openBuyModal('Patwar Exam Complete Guide 2025','₹179')"><i class="fa-solid fa-cart-shopping"></i> Buy Now</button></div></div>
+      <div class="pdf-card"><div class="pdf-thumb" style="background:linear-gradient(135deg,#001020,#00203D);"><span class="pdf-thumb-icon">📓</span></div><div class="pdf-body"><h3>समसामयिक घटनाएँ Jan-Mar 2025 Capsule</h3><p>Monthly compilation — National, International, Rajasthan Special. With MCQ Practice Questions.</p><div class="pdf-price"><span class="price-current">₹79</span><span class="price-old">₹149</span><span class="price-off">47% OFF</span></div><button class="btn btn-primary" style="width:100%" onclick="openBuyModal('समसामयिक घटनाएँ Capsule','₹79')"><i class="fa-solid fa-cart-shopping"></i> Buy Now</button></div></div>
+      <div class="pdf-card"><div class="pdf-thumb" style="background:linear-gradient(135deg,#0A1A00,#1A3D00);"><span class="pdf-thumb-icon">📔</span></div><div class="pdf-body"><h3>RAS Pre Previous 10 Year Papers</h3><p>2014 to 2024 all Previous Year Papers. Detailed Solutions & Topic-wise Analysis.</p><div class="pdf-price"><span class="price-current">₹129</span><span class="price-old">₹249</span><span class="price-off">48% OFF</span></div><button class="btn btn-primary" style="width:100%" onclick="openBuyModal('RAS Pre Previous 10 Year Papers','₹129')"><i class="fa-solid fa-cart-shopping"></i> Buy Now</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT AFFAIRS -->
+<section id="current-affairs">
+  <div class="max-w">
+    <div class="section-header">
+      <h2>📰 Current <span>Affairs</span></h2>
+      <div class="section-line"></div>
+      <p>Daily Latest News — Rajasthan & National</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:30px;">
+      <div id="ca-rajasthan">
+        <h3 style="font-family:'Baloo Bhaijaan 2',cursive;font-size:18px;color:var(--navy);margin-bottom:16px;"><i class="fa-solid fa-map-marker-alt"></i> Rajasthan</h3>
+        <a class="ca-item" href="#"><div class="ca-date">10<br><small>Mar</small></div><div class="ca-content"><h4>राजस्थान में 15,000 पदों पर भर्ती अधिसूचना जारी</h4><p>राजस्थान अधीनस्थ बोर्ड ने नई भर्ती हेतु आधिकारिक अधिसूचना जारी की।</p></div></a>
+        <a class="ca-item" href="#"><div class="ca-date">09<br><small>Mar</small></div><div class="ca-content"><h4>जयपुर में नया मेट्रो चरण प्रारंभ</h4><p>चरण-2 का विस्तार कार्य पूर्ण, 6 नए स्टेशन जोड़े गए।</p></div></a>
+        <a class="ca-item" href="#"><div class="ca-date">08<br><small>Mar</small></div><div class="ca-content"><h4>RPSC ने RAS मुख्य परीक्षा कार्यक्रम घोषित किया</h4><p>मुख्य परीक्षा जून 2025 में आयोजित होगी।</p></div></a>
+      </div>
+      <div id="ca-national">
+        <h3 style="font-family:'Baloo Bhaijaan 2',cursive;font-size:18px;color:var(--navy2);margin-bottom:16px;"><i class="fa-solid fa-globe"></i> National / International</h3>
+        <a class="ca-item" href="#"><div class="ca-date" style="background:linear-gradient(135deg,var(--navy2),var(--purple))">10<br><small>Mar</small></div><div class="ca-content"><h4>भारत की GDP वृद्धि दर Q3 FY25 में 8.4% रही</h4><p>राष्ट्रीय सांख्यिकी कार्यालय ने अनुमानित आँकड़े जारी किए।</p></div></a>
+        <a class="ca-item" href="#"><div class="ca-date" style="background:linear-gradient(135deg,var(--navy2),var(--purple))">09<br><small>Mar</small></div><div class="ca-content"><h4>भारत ने स्वदेशी लड़ाकू विमान AMCA का परीक्षण प्रारंभ किया</h4><p>DRDO एवं HAL की साझेदारी से निर्मित स्वदेशी विमान।</p></div></a>
+        <a class="ca-item" href="#"><div class="ca-date" style="background:linear-gradient(135deg,var(--navy2),var(--purple))">08<br><small>Mar</small></div><div class="ca-content"><h4>RBI ने Repo Rate 0.25% घटाई — 6.25% हुई</h4><p>मौद्रिक नीति समिति की बैठक में ऐतिहासिक निर्णय लिया गया।</p></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREE RESOURCES -->
+<section id="free">
+  <div class="max-w">
+    <div class="section-header">
+      <h2>🎁 Free <span>Resources</span></h2>
+      <div class="section-line"></div>
+      <p>100% Free — Register & Download Instantly</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="resource-item" onclick="openModal('register-modal')"><div class="resource-icon" style="background:rgba(13,27,62,.1)">📄</div><div><h4 style="font-size:14px;font-weight:600;margin-bottom:2px;">Rajasthan GK 500 MCQ Free PDF</h4><p style="font-size:11px;color:var(--muted)">Most Important Questions</p></div><span class="resource-free">FREE</span></div>
+      <div class="resource-item" onclick="openModal('register-modal')"><div class="resource-icon" style="background:rgba(41,121,255,.15)">📰</div><div><h4 style="font-size:14px;font-weight:600;margin-bottom:2px;">समसामयिक घटनाएँ Monthly Magazine</h4><p style="font-size:11px;color:var(--muted)">Rajasthan + National</p></div><span class="resource-free">FREE</span></div>
+      <div class="resource-item" onclick="openModal('register-modal')"><div class="resource-icon" style="background:rgba(0,200,83,.15)">📝</div><div><h4 style="font-size:14px;font-weight:600;margin-bottom:2px;">Previous Year Paper — RAS Pre 2023</h4><p style="font-size:11px;color:var(--muted)">Official Paper with Answer Key</p></div><span class="resource-free">FREE</span></div>
+      <div class="resource-item" onclick="openModal('register-modal')"><div class="resource-icon" style="background:rgba(124,77,255,.15)">🎥</div><div><h4 style="font-size:14px;font-weight:600;margin-bottom:2px;">Video Lectures — Rajasthan History</h4><p style="font-size:11px;color:var(--muted)">By Expert Faculty</p></div><span class="resource-free">FREE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:#f0f4fa">
+  <div class="max-w">
+    <div class="section-header">
+      <h2>🌟 Student <span>Reviews</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="grid grid-3">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Strong Competitor's Rajasthan GK PDF is outstanding. Cleared the exam in the very first attempt!"</p><div class="testi-user"><div class="testi-avatar">P</div><div><h5 style="font-size:14px;font-weight:600;">Priya Sharma</h5><span style="font-size:11px;color:var(--muted)">RPSC Grade 2 Selected</span></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Daily Quiz अत्यंत लाभदायक है। समसामयिक घटनाएँ पूर्णतः सटीक एवं प्रासंगिक। Patwar परीक्षा में सम्पूर्ण GK यहीं से तैयार किया।"</p><div class="testi-user"><div class="testi-avatar">R</div><div><h5 style="font-size:14px;font-weight:600;">Rahul Meena</h5><span style="font-size:11px;color:var(--muted)">Patwar Selected, Ajmer</span></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"REET Level 2 PDF is very comprehensive. Price is also very affordable. Highly Recommended!"</p><div class="testi-user"><div class="testi-avatar">S</div><div><h5 style="font-size:14px;font-weight:600;">Sunita Kumawat</h5><span style="font-size:11px;color:var(--muted)">REET Level 2 Qualified</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div style="font-family:'Baloo Bhaijaan 2',cursive;font-size:22px;font-weight:800;color:#fff;">STRONG</div>
+      <div style="font-family:'Baloo Bhaijaan 2',cursive;font-size:11px;font-weight:700;color:rgba(255,255,255,.75);letter-spacing:3px;">COMPETITOR</div>
+      <p style="margin-top:12px;">Rajasthan's #1 Educational Portal for Competitive Exams.</p>
+      <div>
+        <a class="social-link" href="https://www.youtube.com/@strongcompetitor" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        <a class="social-link" href="https://web.telegram.org/a/#-1001287849937" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+        <a class="social-link" href="https://wa.me/919414985831" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a><a href="#">All Exams</a><a href="#pdf-store">PDF Store</a><a href="#current-affairs">Current Affairs</a><a href="#free">Free Resources</a>
+    </div>
+    <div class="footer-col">
+      <h4>Exams</h4>
+      <a href="#exams">UPSC / IAS</a><a href="#exams">RAS / PCS</a><a href="#exams">SSC CGL / CHSL</a><a href="#exams">IBPS PO / Clerk</a><a href="#exams">Railway RRB</a><a href="#exams">Police / SI</a><a href="#exams">REET / Grade 2</a><a href="#exams">Patwar / LDC</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p>📞 +91 9414985831</p>
+      <p style="margin-top:6px;">✉️ strongcompetitor@gmail.com</p>
+      <p style="margin-top:6px;">📍 Jaipur, Rajasthan</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Strong Competitor | All Rights Reserved | Made with ❤️ for Rajasthan Students</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919414985831" class="float-wa" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>🔐 Login</h3><button class="modal-close" onclick="closeModal('login-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Mobile / Email</label><input type="text" placeholder="Enter Mobile or Email"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="Enter Password"></div>
+      <button class="btn btn-primary" style="width:100%;padding:12px;">Login</button>
+      <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--muted)">Don't have an account? <a href="#" style="color:var(--blue)" onclick="closeModal('login-modal');openModal('register-modal')">Register</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="register-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>🚀 Join Strong Competitor</h3><button class="modal-close" onclick="closeModal('register-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+      <div class="form-group"><label>Mobile Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="email@example.com"></div>
+      <div class="form-group"><label>Exam Preparing For</label><select><option>Select Exam...</option><option>RAS / IAS</option><option>REET</option><option>पटवारी</option><option>Police</option><option>Grade 2</option></select></div>
+      <button class="btn btn-green" style="width:100%;padding:12px;">Create Free Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- BUY MODAL -->
+<div class="modal-overlay" id="buy-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>🛒 Buy PDF</h3><button class="modal-close" onclick="closeModal('buy-modal')">✕</button></div>
+    <div class="modal-body">
+      <div style="background:#f0f4fa;border-radius:10px;padding:14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:11px;color:var(--muted)">Selected PDF:</div><div style="font-size:14px;font-weight:600;" id="buy-product-name">-</div></div>
+        <div style="font-family:'Baloo Bhaijaan 2',cursive;font-size:24px;font-weight:800;color:var(--green);" id="buy-product-price">-</div>
+      </div>
+      <div class="upi-box">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Pay on this UPI ID:</div>
+        <div class="upi-id">strongcompetitor@upi</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:8px;">After payment, send screenshot on WhatsApp to receive your PDF link</p>
+        <p style="margin-top:8px;font-size:13px;font-weight:700;">📱 +91 9414985831</p>
+      </div>
+      <a href="https://wa.me/919414985831" class="btn btn-green" style="width:100%;justify-content:center;padding:12px;" target="_blank"><i class="fa-brands fa-whatsapp"></i> Send Screenshot on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN FAB ============ -->
+<div id="admin-fab" onclick="SC_openAdmin()"
+  style="position:fixed;bottom:100px;right:30px;width:50px;height:50px;
+  background:linear-gradient(135deg,#0d1b3e,#1a3a7c);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  z-index:9000;box-shadow:0 4px 15px rgba(0,0,0,0.4);font-size:22px;
+  title='Admin Panel (Ctrl+Shift+A)'">⚙️</div>
+
+<!-- ============ ADMIN OVERLAY ============ -->
+<div id="sc-admin-overlay">
+
+  <!-- LOGIN -->
+  <div id="sc-login-box">
+    <div style="font-size:50px;">🔐</div>
+    <h2 style="font-family:'Baloo Bhaijaan 2',cursive;color:#0d1b3e;margin:10px 0 6px;">Admin Login</h2>
+    <p style="color:#666;font-size:13px;margin-bottom:20px;">Strong Competitor Admin Panel</p>
+    <input id="sc-pass-inp" type="password" class="sc-inp" placeholder="Enter Password..."
+      style="margin-bottom:12px;padding:12px;font-size:15px;"
+      onkeydown="if(event.key==='Enter') SC_doLogin()">
+    <button class="sc-btn" style="width:100%;padding:12px;font-size:15px;" onclick="SC_doLogin()">🔓 Login</button>
+    <p id="sc-err" style="color:red;font-size:13px;margin-top:8px;display:none;">❌ Incorrect Password!</p>
+    <button onclick="SC_closeAdmin()" style="margin-top:14px;background:none;border:none;color:#888;cursor:pointer;font-size:13px;">✕ Close</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="sc-dash">
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#0d1b3e,#1a3a7c);padding:18px 24px;border-radius:20px 20px 0 0;display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="color:#fff;font-family:'Baloo Bhaijaan 2',cursive;margin:0;font-size:20px;">⚙️ Admin Dashboard</h2>
+      <button onclick="SC_closeAdmin()" style="background:rgba(255,255,255,.2);border:none;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <!-- Tabs -->
+    <div style="display:flex;background:#fff;border-bottom:2px solid #d0daea;overflow-x:auto;" id="sc-tab-nav">
+      <button class="sc-tab-btn" data-tab="sc-t-pdf" onclick="SC_showTab('sc-t-pdf')" style="padding:12px 16px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:700;color:#0d1b3e;border-bottom:3px solid #0d1b3e;margin-bottom:-2px;white-space:nowrap;font-family:'Hind',sans-serif;">📄 Add PDF</button>
+      <button class="sc-tab-btn" data-tab="sc-t-quiz" onclick="SC_showTab('sc-t-quiz')" style="padding:12px 16px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:600;color:#777;white-space:nowrap;font-family:'Hind',sans-serif;">❓ Quiz</button>
+      <button class="sc-tab-btn" data-tab="sc-t-ca" onclick="SC_showTab('sc-t-ca')" style="padding:12px 16px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:600;color:#777;white-space:nowrap;font-family:'Hind',sans-serif;">📰 समसामयिक घटनाएँ</button>
+      <button class="sc-tab-btn" data-tab="sc-t-ticker" onclick="SC_showTab('sc-t-ticker')" style="padding:12px 16px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:600;color:#777;white-space:nowrap;font-family:'Hind',sans-serif;">📢 Ticker</button>
+      <button class="sc-tab-btn" data-tab="sc-t-mcq" onclick="SC_showTab('sc-t-mcq')" style="padding:12px 16px;border:none;background:#fffde7;cursor:pointer;font-size:13px;font-weight:600;color:#777;white-space:nowrap;font-family:'Hind',sans-serif;">🤖 MCQ Import</button>
+    </div>
+
+    <!-- PDF TAB -->
+    <div id="sc-t-pdf" class="sc-tab-content sc-active">
+      <h3 style="font-family:'Baloo Bhaijaan 2',cursive;color:#0d1b3e;margin-bottom:14px;">📄 Add New PDF</h3>
+      <div class="sc-grid2">
+        <div><label class="sc-label">Title *</label><input id="sc-pdf-title" class="sc-inp" placeholder="PDF title..."></div>
+        <div><label class="sc-label">Price ₹ *</label><input id="sc-pdf-price" class="sc-inp" type="number" placeholder="199"></div>
+        <div><label class="sc-label">Original Price ₹</label><input id="sc-pdf-oprice" class="sc-inp" type="number" placeholder="499"></div>
+        <div><label class="sc-label">Pages</label><input id="sc-pdf-pages" class="sc-inp" type="number" placeholder="450"></div>
+        <div><label class="sc-label">Category</label><select id="sc-pdf-cat" class="sc-inp"><option>UPSC</option><option>RAS / PCS</option><option>SSC CGL</option><option>SSC CHSL</option><option>IBPS PO</option><option>IBPS Clerk</option><option>SBI PO / Clerk</option><option>RRB NTPC</option><option>RRB Group D</option><option>Police Constable</option><option>Sub-Inspector (SI)</option><option>REET</option><option>RPSC Grade 2</option><option>Patwar</option><option>LDC / Clerk</option><option>All Exams</option></select></div>
+        <div><label class="sc-label">Badge</label><select id="sc-pdf-badge" class="sc-inp"><option value="">None</option><option>NEW</option><option>HOT</option><option>BESTSELLER</option></select></div>
+        <div style="grid-column:span 2"><label class="sc-label">Description</label><textarea id="sc-pdf-desc" class="sc-inp" rows="2" style="resize:vertical;" placeholder="Brief description of PDF..."></textarea></div>
+      </div>
+      <button class="sc-btn" style="margin-top:12px;" onclick="SC_addPDF()">✅ Add PDF</button>
+      <div id="sc-pdf-msg" class="sc-msg">✅ PDF added successfully!</div>
+      <div id="sc-pdf-list" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- QUIZ TAB -->
+    <div id="sc-t-quiz" class="sc-tab-content">
+      <h3 style="font-family:'Baloo Bhaijaan 2',cursive;color:#0d1b3e;margin-bottom:14px;">❓ Add New Quiz Question</h3>
+      <div style="display:grid;gap:12px;">
+        <div><label class="sc-label">Subject *</label><select id="sc-q-subj" class="sc-inp"><option value="history">Rajasthan History</option><option value="geography">Rajasthan Geography</option><option value="polity">Rajasthan Polity</option><option value="current">Current Affairs</option><option value="science">General Science</option><option value="math">Mathematics</option><option value="hindi">Hindi</option><option value="culture">Art & Culture</option><option value="computer">Computer</option><option value="reasoning">Reasoning</option></select></div>
+        <div><label class="sc-label">Question *</label><textarea id="sc-q-text" class="sc-inp" rows="2" style="resize:vertical;" placeholder="Write question..."></textarea></div>
+        <div class="sc-grid2">
+          <div><label class="sc-label">Option A *</label><input id="sc-q-a" class="sc-inp"></div>
+          <div><label class="sc-label">Option B *</label><input id="sc-q-b" class="sc-inp"></div>
+          <div><label class="sc-label">Option C *</label><input id="sc-q-c" class="sc-inp"></div>
+          <div><label class="sc-label">Option D *</label><input id="sc-q-d" class="sc-inp"></div>
+        </div>
+        <div><label class="sc-label">Correct Answer *</label><select id="sc-q-ans" class="sc-inp"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+        <div><label class="sc-label">Explanation (Optional)</label><textarea id="sc-q-exp" class="sc-inp" rows="2" style="resize:vertical;" placeholder="Write explanation for this question — helps students understand better..."></textarea></div>
+      </div>
+      <button class="sc-btn" style="margin-top:12px;" onclick="SC_addQuiz()">✅ Add Question</button>
+      <div id="sc-quiz-msg" class="sc-msg">✅ Question added successfully!</div>
+    </div>
+
+    <!-- CURRENT AFFAIRS TAB -->
+    <div id="sc-t-ca" class="sc-tab-content">
+      <h3 style="font-family:'Baloo Bhaijaan 2',cursive;color:#0d1b3e;margin-bottom:14px;">📰 Add Current Affairs</h3>
+      <div style="display:grid;gap:12px;">
+        <div class="sc-grid2">
+          <div><label class="sc-label">Headline *</label><input id="sc-ca-title" class="sc-inp" placeholder="News headline..."></div>
+          <div><label class="sc-label">Category</label><select id="sc-ca-cat" class="sc-inp"><option>Rajasthan</option><option>National</option><option>International</option></select></div>
+        </div>
+        <div><label class="sc-label">Details</label><textarea id="sc-ca-desc" class="sc-inp" rows="2" style="resize:vertical;" placeholder="News details..."></textarea></div>
+      </div>
+      <button class="sc-btn" style="margin-top:12px;" onclick="SC_addCA()">✅ Add</button>
+      <div id="sc-ca-msg" class="sc-msg">✅ समसामयिक घटनाएँ add ho gayi!</div>
+    </div>
+
+    <!-- TICKER TAB -->
+    <div id="sc-t-ticker" class="sc-tab-content">
+      <h3 style="font-family:'Baloo Bhaijaan 2',cursive;color:#0d1b3e;margin-bottom:14px;">📢 Update News Ticker</h3>
+      <input id="sc-ticker-inp" class="sc-inp" placeholder="🔔 New vacancy notification..." style="margin-bottom:10px;">
+      <button class="sc-btn" onclick="SC_addTicker()">✅ Add</button>
+      <div id="sc-ticker-msg" class="sc-msg">✅ Ticker added successfully!</div>
+      <div id="sc-ticker-list" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- MCQ IMPORT TAB -->
+    <div id="sc-t-mcq" class="sc-tab-content">
+      <h3 style="font-family:'Baloo Bhaijaan 2',cursive;color:#0d1b3e;margin-bottom:6px;">🤖 AI MCQ Generator</h3>
+      <p style="color:#666;font-size:13px;margin-bottom:12px;">Upload PPTX/PDF <b>or</b> paste text → AI generates Hindi MCQs → Add to Quiz</p>
+
+      <!-- Mode toggle -->
+      <div style="display:flex;gap:6px;margin-bottom:12px;">
+        <button id="sc-mode-file" onclick="SC_switchMode('file')" style="flex:1;padding:8px;border-radius:8px;border:2px solid #0d1b3e;background:#0d1b3e;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:'Hind',sans-serif;">📁 File Upload</button>
+        <button id="sc-mode-text" onclick="SC_switchMode('text')" style="flex:1;padding:8px;border-radius:8px;border:2px solid #d0daea;background:#fff;color:#4a5a7a;font-size:13px;font-weight:600;cursor:pointer;font-family:'Hind',sans-serif;">✏️ Paste Text</button>
+      </div>
+
+      <!-- File upload panel -->
+      <div id="sc-panel-file" style="margin-bottom:12px;">
+        <div id="sc-dropzone" onclick="document.getElementById('sc-file-inp').click()"
+          ondragover="event.preventDefault();this.style.background='#e8f0fe'"
+          ondragleave="this.style.background='#f8faff'"
+          ondrop="SC_handleDrop(event)"
+          style="border:2px dashed #1a3a7c;border-radius:10px;padding:20px;text-align:center;cursor:pointer;background:#f8faff;">
+          <div style="font-size:32px;">📊</div>
+          <p style="color:#0d1b3e;font-weight:600;margin:6px 0 0;font-size:13px;">Click or drop your PPTX/PDF here</p>
+        </div>
+        <input type="file" id="sc-file-inp" accept=".pdf,.pptx,.ppt" style="display:none;" onchange="SC_loadFile(this.files[0])">
+        <div id="sc-file-info" style="display:none;margin-top:8px;padding:8px;background:#e8f5e9;border-radius:8px;font-size:13px;color:#2e7d32;font-weight:600;"></div>
+      </div>
+
+      <!-- Text paste panel -->
+      <div id="sc-panel-text" style="display:none;margin-bottom:12px;">
+        <label class="sc-label">📝 Paste your notes / formatted MCQ text here</label>
+        <textarea id="sc-text-inp" class="sc-inp" rows="7" placeholder="यहाँ अपने नोट्स paste करें — formatted MCQ (जैसे 1. प्रश्न... (a)(b)(c)(d) उत्तर: ...) या plain notes दोनों काम करेंगे" style="resize:vertical;min-height:130px;font-size:13px;line-height:1.6;"></textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+          <div id="sc-text-charcount" style="font-size:11px;color:#888;">0 characters</div>
+          <button onclick="SC_directParse()" style="padding:5px 14px;background:#00A843;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Hind',sans-serif;">⚡ Direct Parse (Formatted MCQ)</button>
+        </div>
+        <div style="margin-top:6px;padding:8px 10px;background:#fff8e1;border-left:3px solid #FFB300;border-radius:6px;font-size:11px;color:#666;">
+          💡 <b>2 options:</b> (1) Paste formatted MCQ text → click <b>⚡ Direct Parse</b> for instant results &nbsp;|&nbsp; (2) Paste any notes → click <b>🤖 Generate Questions</b> to use AI
+        </div>
+      </div>
+
+      <div class="sc-grid2" style="margin-bottom:12px;">
+        <div><label class="sc-label">Subject</label>
+          <select id="sc-mcq-subj" class="sc-inp">
+            <option value="history">Rajasthan History</option>
+            <option value="geography">Rajasthan Geography</option>
+            <option value="polity">Rajasthan Polity</option>
+            <option value="current">Current Affairs</option>
+            <option value="science">General Science</option>
+            <option value="math">Mathematics</option>
+            <option value="hindi">Hindi</option>
+            <option value="culture">Art & Culture</option>
+            <option value="computer">Computer</option>
+            <option value="reasoning">Reasoning</option>
+          </select>
+        </div>
+        <div><label class="sc-label">Questions</label>
+          <select id="sc-mcq-cnt" class="sc-inp">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="sc-gen-btn" class="sc-btn" style="width:100%;padding:12px;margin-bottom:10px;" onclick="SC_generate()">🤖 Generate Questions</button>
+
+      <div id="sc-gen-progress" style="display:none;text-align:center;padding:20px;background:#f8faff;border:1px solid #d0daea;border-radius:10px;margin-bottom:10px;">
+        <div style="font-size:28px;display:inline-block;animation:spin 1.2s linear infinite;">⚙️</div>
+        <p id="sc-gen-status" style="color:#0d1b3e;font-weight:600;margin:10px 0 4px;">AI is generating questions...</p>
+        <p style="color:#888;font-size:12px;">This may take 15–30 seconds</p>
+      </div>
+
+      <div id="sc-gen-results" style="display:none;background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="color:#0d1b3e;">Generated Questions</strong>
+          <span id="sc-gen-count" style="background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;"></span>
+        </div>
+        <div id="sc-gen-list" style="max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
+        <button class="sc-btn sc-btn-green" style="width:100%;padding:11px;" onclick="SC_addAll()">✅ Add All to Quiz</button>
+        <div id="sc-add-msg" style="display:none;margin-top:8px;padding:10px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-weight:600;text-align:center;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =============================================
+// SITE FUNCTIONS
+// =============================================
+function openModal(id){ document.getElementById(id).classList.add('active'); document.body.style.overflow='hidden'; }
+function closeModal(id){ document.getElementById(id).classList.remove('active'); document.body.style.overflow=''; }
+document.querySelectorAll('.modal-overlay').forEach(function(el){
+  el.addEventListener('click',function(e){ if(e.target===el) closeModal(el.id); });
+});
+function openBuyModal(name,price){
+  document.getElementById('buy-product-name').textContent=name;
+  document.getElementById('buy-product-price').textContent=price;
+  openModal('buy-modal');
+}
+function filterPDF(btn,cat){
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+
+
+var quizData = {
+  history:[
+    {q:"महाराणा प्रताप की माता का नाम क्या था?",opts:["रत्नावती","जयवंता बाई","फूल कँवर","लाछा गुजरी"],ans:1,exp:"महाराणा प्रताप (1540–1597) की माता का नाम जयवंता बाई था, जो पाली के अखेराज सोनगरा की पुत्री थीं। उन्हें 'राजमाता' के नाम से भी जाना जाता था।"},
+    {q:"राजस्थान का सबसे बड़ा जिला (क्षेत्रफल में) कौन सा है?",opts:["जैसलमेर","बाड़मेर","बीकानेर","जोधपुर"],ans:0,exp:"जैसलमेर 38,401 वर्ग किमी क्षेत्रफल के साथ राजस्थान का सबसे बड़ा जिला है। यह 'स्वर्णिम नगरी' के नाम से प्रसिद्ध है तथा थार मरुस्थल में स्थित है।"},
+    {q:"राजस्थान का राज्य पक्षी कौन सा है?",opts:["मोर","गोडावण","कोयल","तोता"],ans:1,exp:"गोडावण (Great Indian Bustard) राजस्थान का राज्य पक्षी है। यह एक विलुप्तप्राय प्रजाति है जो मुख्यतः जैसलमेर के Desert National Park में पाया जाता है। इसका वैज्ञानिक नाम Ardeotis nigriceps है।"},
+    {q:"हल्दीघाटी का युद्ध किस वर्ष हुआ था?",opts:["1576","1526","1556","1600"],ans:0,exp:"हल्दीघाटी का प्रसिद्ध युद्ध 18 जून 1576 को महाराणा प्रताप और मुगल सम्राट अकबर की सेना (जो मानसिंह के नेतृत्व में थी) के बीच हुआ। यह राजसमंद जिले के निकट स्थित है।"},
+    {q:"राजस्थान में 'थार का घड़ा' किस झील को कहा जाता है?",opts:["पुष्कर झील","नक्की झील","जयसमंद","कोलायत"],ans:0,exp:"पुष्कर झील को 'थार का घड़ा' कहा जाता है। यह अजमेर से लगभग 11 किमी दूर है और हिन्दू धर्म की पवित्र झील मानी जाती है। यहाँ ब्रह्मा का एकमात्र प्रसिद्ध मंदिर भी स्थित है।"}
+  ]
+};
+var savedQ = {};
+try{ savedQ = JSON.parse(localStorage.getItem('sc_quizzes')||'{}'); }catch(e){}
+Object.keys(savedQ).forEach(function(s){
+  if(!quizData[s]) quizData[s]=[];
+  savedQ[s].forEach(function(q){ quizData[s].push(q); });
+});
+
+var curSubject='history', curIdx=0, curScore=0, curAnswered=false;
+
+function selectSubject(el,subj,label){
+  document.querySelectorAll('.subject-item').forEach(function(s){s.classList.remove('active-subject');});
+  el.classList.add('active-subject');
+  document.getElementById('quiz-subject-tag').textContent=label;
+  curSubject=subj; curIdx=0; curScore=0; curAnswered=false;
+  document.getElementById('quiz-score').textContent=0;
+  document.getElementById('quiz-done').textContent=0;
+  if(quizData[subj]&&quizData[subj].length){
+    document.getElementById('quiz-content').style.display='block';
+    document.getElementById('quiz-result').style.display='none';
+    renderQ();
+  } else {
+    document.getElementById('quiz-content').innerHTML='<div style="text-align:center;padding:40px 20px;"><div style="font-size:60px;">🚧</div><h3 style="font-family:\'Baloo Bhaijaan 2\',cursive;font-size:22px;color:var(--navy);margin:16px 0 10px;">'+label+' Quiz</h3><p style="color:var(--muted);">Yeh Quiz jald hi uplabdh hoga!</p></div>';
+  }
+}
+
+function renderQ(){
+  var list = quizData[curSubject]||[];
+  if(!list.length) return;
+  var q=list[curIdx];
+  document.getElementById('q-num').textContent=curIdx+1;
+  document.getElementById('q-total').textContent=list.length;
+  document.getElementById('q-progress').style.width=((curIdx+1)/list.length*100)+'%';
+  document.getElementById('quiz-question').textContent=q.q;
+  var opts=document.getElementById('quiz-opts');
+  opts.innerHTML='';
+  var L=['A','B','C','D'];
+  q.opts.forEach(function(o,i){
+    var d=document.createElement('div');
+    d.className='quiz-opt';
+    d.innerHTML='<div class="opt-label">'+L[i]+'</div>'+o;
+    d.onclick=function(){ checkAns(d,i===q.ans,q.ans); };
+    opts.appendChild(d);
+  });
+  document.getElementById('next-btn').style.display='none';
+  document.getElementById('quiz-exp').style.display='none';
+  curAnswered=false;
+}
+
+function checkAns(el,correct,ansIdx){
+  if(curAnswered) return;
+  curAnswered=true;
+  var opts=document.querySelectorAll('.quiz-opt');
+  opts[ansIdx].classList.add('correct');
+  if(correct){ curScore++; }
+  else{ el.classList.add('wrong'); }
+  document.getElementById('quiz-score').textContent=curScore;
+  document.getElementById('quiz-done').textContent=curIdx+1;
+  // Show explanation if available
+  var q = (quizData[curSubject]||[])[curIdx];
+  var expBox = document.getElementById('quiz-exp');
+  var expText = document.getElementById('quiz-exp-text');
+  if(q && q.exp){
+    expText.textContent = q.exp;
+    expBox.style.display='block';
+  } else {
+    expBox.style.display='none';
+  }
+  document.getElementById('next-btn').style.display='flex';
+}
+
+function nextQuestion(){
+  curIdx++;
+  var list=quizData[curSubject]||[];
+  if(curIdx>=list.length){
+    document.getElementById('quiz-content').style.display='none';
+    document.getElementById('quiz-result').style.display='block';
+    document.getElementById('final-score').textContent=curScore+' / '+list.length;
+  } else { renderQ(); }
+}
+
+function restartQuiz(){
+  curIdx=0; curScore=0; curAnswered=false;
+  document.getElementById('quiz-score').textContent=0;
+  document.getElementById('quiz-done').textContent=0;
+  document.getElementById('quiz-content').style.display='block';
+  document.getElementById('quiz-result').style.display='none';
+  renderQ();
+}
+
+renderQ();
+
+// =============================================
+// ADMIN PANEL
+// =============================================
+var SC_PASS = 'SC@Admin2025';
+var SC_tickers = ['🔔 RAS Pre 2024 Result Declared!','📚 New PDF: Rajasthan GK 2025 Available!','🎯 REET Level 2 Batch Starting!'];
+var SC_fileText = '';
+var SC_fileObj = null;
+var SC_generated = [];
+
+function SC_openAdmin(){
+  var ov = document.getElementById('sc-admin-overlay');
+  ov.classList.add('open');
+  document.getElementById('sc-login-box').style.display='block';
+  document.getElementById('sc-dash').style.display='none';
+  document.getElementById('sc-pass-inp').value='';
+  document.getElementById('sc-err').style.display='none';
+}
+
+function SC_closeAdmin(){
+  document.getElementById('sc-admin-overlay').classList.remove('open');
+}
+
+function SC_doLogin(){
+  if(document.getElementById('sc-pass-inp').value === SC_PASS){
+    document.getElementById('sc-login-box').style.display='none';
+    document.getElementById('sc-dash').style.display='block';
+    SC_showTab('sc-t-pdf');
+    SC_renderTickers();
+    SC_loadSaved();
+  } else {
+    document.getElementById('sc-err').style.display='block';
+  }
+}
+
+function SC_showTab(id){
+  document.querySelectorAll('.sc-tab-content').forEach(function(t){t.classList.remove('sc-active');});
+  document.getElementById(id).classList.add('sc-active');
+  document.querySelectorAll('.sc-tab-btn').forEach(function(b){
+    var active = b.getAttribute('data-tab')===id;
+    b.style.color = active ? '#0d1b3e' : '#777';
+    b.style.fontWeight = active ? '700' : '600';
+    b.style.borderBottom = active ? '3px solid #0d1b3e' : 'none';
+    b.style.marginBottom = active ? '-2px' : '0';
+  });
+}
+
+function SC_showMsg(id){
+  var el=document.getElementById(id);
+  el.style.display='block';
+  setTimeout(function(){el.style.display='none';},2500);
+}
+
+// PDF
+function SC_addPDF(){
+  var title=document.getElementById('sc-pdf-title').value.trim();
+  var price=document.getElementById('sc-pdf-price').value;
+  if(!title||!price){alert('Title and Price are required!');return;}
+  var pdf={id:Date.now(),title:title,price:price,oprice:document.getElementById('sc-pdf-oprice').value,pages:document.getElementById('sc-pdf-pages').value,cat:document.getElementById('sc-pdf-cat').value,badge:document.getElementById('sc-pdf-badge').value,desc:document.getElementById('sc-pdf-desc').value.trim(),icon:['📘','📗','📙','📕','📓'][Math.floor(Math.random()*5)]};
+  var saved=[];try{saved=JSON.parse(localStorage.getItem('sc_pdfs')||'[]');}catch(e){}
+  saved.push(pdf); localStorage.setItem('sc_pdfs',JSON.stringify(saved));
+  SC_renderPDFCard(pdf);
+  SC_showMsg('sc-pdf-msg');
+  ['sc-pdf-title','sc-pdf-price','sc-pdf-oprice','sc-pdf-pages','sc-pdf-desc'].forEach(function(x){document.getElementById(x).value='';});
+}
+
+function SC_renderPDFCard(pdf){
+  var grid=document.getElementById('pdf-grid');
+  var off=pdf.oprice?Math.round((1-pdf.price/pdf.oprice)*100):0;
+  var d=document.createElement('div');
+  d.className='pdf-card';d.id='pc-'+pdf.id;
+  d.innerHTML='<div class="pdf-thumb" style="background:linear-gradient(135deg,#0d1b3e,#1a3a7c);">'+(pdf.badge?'<span class="pdf-badge">'+pdf.badge+'</span>':'')+'<span class="pdf-thumb-icon">'+pdf.icon+'</span></div><div class="pdf-body"><h3>'+pdf.title+'</h3><p>'+(pdf.desc||'Study Material')+'</p><div class="pdf-price"><span class="price-current">₹'+pdf.price+'</span>'+(pdf.oprice?'<span class="price-old">₹'+pdf.oprice+'</span><span class="price-off">'+off+'% OFF</span>':'')+'</div><button class="btn btn-primary" style="width:100%" onclick="openBuyModal(\''+pdf.title+'\',\'₹'+pdf.price+'\')"><i class="fa-solid fa-cart-shopping"></i> Buy Now</button></div>';
+  grid.appendChild(d);
+  // Show in admin list
+  var list=document.getElementById('sc-pdf-list');
+  var item=document.createElement('div');
+  item.className='sc-item-row';
+  item.innerHTML='<span>'+pdf.icon+' <b>'+pdf.title+'</b> — ₹'+pdf.price+'</span><button class="sc-del-btn" onclick="SC_delPDF('+pdf.id+',this)">🗑</button>';
+  list.appendChild(item);
+}
+
+function SC_delPDF(id,btn){
+  var saved=[];try{saved=JSON.parse(localStorage.getItem('sc_pdfs')||'[]');}catch(e){}
+  saved=saved.filter(function(p){return p.id!==id;});
+  localStorage.setItem('sc_pdfs',JSON.stringify(saved));
+  btn.parentElement.remove();
+  var c=document.getElementById('pc-'+id);if(c)c.remove();
+}
+
+// Quiz
+function SC_addQuiz(){
+  var subj=document.getElementById('sc-q-subj').value;
+  var q=document.getElementById('sc-q-text').value.trim();
+  var a=document.getElementById('sc-q-a').value.trim();
+  var b=document.getElementById('sc-q-b').value.trim();
+  var c=document.getElementById('sc-q-c').value.trim();
+  var d=document.getElementById('sc-q-d').value.trim();
+  var ans=parseInt(document.getElementById('sc-q-ans').value);
+  if(!q||!a||!b||!c||!d){alert('Please fill all fields!');return;}
+  var exp=document.getElementById('sc-q-exp').value.trim();
+  var qObj={q:q,opts:[a,b,c,d],ans:ans,exp:exp,id:Date.now()};
+  var saved={};try{saved=JSON.parse(localStorage.getItem('sc_quizzes')||'{}');}catch(e){}
+  if(!saved[subj])saved[subj]=[];
+  saved[subj].push(qObj);
+  localStorage.setItem('sc_quizzes',JSON.stringify(saved));
+  if(!quizData[subj])quizData[subj]=[];
+  quizData[subj].push(qObj);
+  var cnt=document.getElementById('cnt-'+subj);
+  if(cnt)cnt.textContent=quizData[subj].length+' Qs';
+  SC_showMsg('sc-quiz-msg');
+  ['sc-q-text','sc-q-a','sc-q-b','sc-q-c','sc-q-d','sc-q-exp'].forEach(function(x){document.getElementById(x).value='';});
+}
+
+// समसामयिक घटनाएँ
+function SC_addCA(){
+  var title=document.getElementById('sc-ca-title').value.trim();
+  if(!title){alert('Headline is required!');return;}
+  var now=new Date();
+  var ca={title:title,desc:document.getElementById('sc-ca-desc').value.trim(),cat:document.getElementById('sc-ca-cat').value,date:now.getDate(),month:now.toLocaleString('default',{month:'short'}),id:Date.now()};
+  var saved=[];try{saved=JSON.parse(localStorage.getItem('sc_ca')||'[]');}catch(e){}
+  saved.push(ca);localStorage.setItem('sc_ca',JSON.stringify(saved));
+  SC_insertCA(ca);
+  SC_showMsg('sc-ca-msg');
+  document.getElementById('sc-ca-title').value='';document.getElementById('sc-ca-desc').value='';
+}
+
+function SC_insertCA(ca){
+  var colId=ca.cat==='Rajasthan'?'ca-rajasthan':'ca-national';
+  var col=document.getElementById(colId);
+  if(!col)return;
+  var el=document.createElement('a');
+  el.className='ca-item';el.href='#';
+  var dateStyle=ca.cat==='Rajasthan'?'':'style="background:linear-gradient(135deg,var(--navy2),var(--purple))"';
+  el.innerHTML='<div class="ca-date" '+dateStyle+'>'+ca.date+'<br><small>'+ca.month+'</small></div><div class="ca-content"><h4>'+ca.title+'</h4><p>'+ca.desc+'</p></div>';
+  col.appendChild(el);
+}
+
+// Ticker
+function SC_addTicker(){
+  var text=document.getElementById('sc-ticker-inp').value.trim();
+  if(!text)return;
+  SC_tickers.unshift(text);
+  document.getElementById('sc-ticker-inp').value='';
+  SC_updateTickerDOM();
+  SC_showMsg('sc-ticker-msg');
+  SC_renderTickers();
+}
+
+function SC_updateTickerDOM(){
+  var el=document.getElementById('tickerInner');
+  if(el)el.innerHTML=SC_tickers.join(' &nbsp;|&nbsp; ');
+}
+
+function SC_renderTickers(){
+  var c=document.getElementById('sc-ticker-list');if(!c)return;
+  c.innerHTML=SC_tickers.map(function(t,i){
+    return '<div class="sc-item-row"><span>'+t+'</span><button class="sc-del-btn" onclick="SC_delTicker('+i+')">🗑</button></div>';
+  }).join('');
+}
+
+function SC_delTicker(i){
+  SC_tickers.splice(i,1);
+  SC_updateTickerDOM();
+  SC_renderTickers();
+}
+
+// MCQ
+function SC_handleDrop(e){
+  e.preventDefault();
+  if(e.dataTransfer.files[0])SC_loadFile(e.dataTransfer.files[0]);
+}
+
+function SC_loadFile(file){
+  SC_fileObj=file;
+  var zone=document.getElementById('sc-dropzone');
+  var info=document.getElementById('sc-file-info');
+  if(file.name.toLowerCase().endsWith('.pptx')||file.name.toLowerCase().endsWith('.ppt')){
+    var r=new FileReader();
+    r.onload=function(e){
+      JSZip.loadAsync(e.target.result).then(function(zip){
+        var slides=Object.keys(zip.files).filter(function(f){return f.match(/ppt\/slides\/slide\d+\.xml$/);}).sort();
+        var texts=[];
+        var promises=slides.map(function(s){return zip.files[s].async('text').then(function(xml){texts.push(xml.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim());});});
+        Promise.all(promises).then(function(){
+          SC_fileText='TEXT:'+texts.join('\n');
+          zone.style.background='#e8f5e9';zone.style.borderColor='#4caf50';
+          zone.innerHTML='<div style="font-size:28px;">✅</div><p style="color:#2e7d32;font-weight:700;margin:6px 0;font-size:13px;">'+file.name+'</p><p style="color:#666;font-size:11px;">'+slides.length+' स्लाइड तैयार</p>';
+          info.style.display='block';info.textContent='✅ '+slides.length+' slides extracted!';
+        });
+      });
+    };
+    r.readAsArrayBuffer(file);
+  } else {
+    var r2=new FileReader();
+    r2.onload=function(e){
+      SC_fileText='B64:'+e.target.result.split(',')[1];
+      zone.style.background='#e8f5e9';zone.style.borderColor='#4caf50';
+      zone.innerHTML='<div style="font-size:28px;">✅</div><p style="color:#2e7d32;font-weight:700;margin:6px 0;font-size:13px;">'+file.name+'</p>';
+      info.style.display='block';info.textContent='✅ File ready!';
+    };
+    r2.readAsDataURL(file);
+  }
+}
+
+var SC_currentMode = 'file';
+
+function SC_switchMode(mode){
+  SC_currentMode = mode;
+  var isFile = mode === 'file';
+  document.getElementById('sc-panel-file').style.display = isFile ? 'block' : 'none';
+  document.getElementById('sc-panel-text').style.display = isFile ? 'none' : 'block';
+  document.getElementById('sc-mode-file').style.background = isFile ? '#0d1b3e' : '#fff';
+  document.getElementById('sc-mode-file').style.color = isFile ? '#fff' : '#4a5a7a';
+  document.getElementById('sc-mode-file').style.borderColor = isFile ? '#0d1b3e' : '#d0daea';
+  document.getElementById('sc-mode-text').style.background = isFile ? '#fff' : '#0d1b3e';
+  document.getElementById('sc-mode-text').style.color = isFile ? '#4a5a7a' : '#fff';
+  document.getElementById('sc-mode-text').style.borderColor = isFile ? '#d0daea' : '#0d1b3e';
+  // char counter
+  var ta = document.getElementById('sc-text-inp');
+  if(ta && !ta._listenerAdded){
+    ta.addEventListener('input', function(){ document.getElementById('sc-text-charcount').textContent = ta.value.length + ' characters'; });
+    ta._listenerAdded = true;
+  }
+}
+
+async function SC_generate(){
+  var subj = document.getElementById('sc-mcq-subj').value;
+  var subjName = document.getElementById('sc-mcq-subj').options[document.getElementById('sc-mcq-subj').selectedIndex].text;
+  var cnt = document.getElementById('sc-mcq-cnt').value;
+
+  // Determine content source
+  var contentText = '';
+  if(SC_currentMode === 'text'){
+    contentText = (document.getElementById('sc-text-inp').value || '').trim();
+    if(!contentText){ alert('Please paste some text first!'); return; }
+  } else {
+    if(!SC_fileObj){ alert('Please upload a file first!'); return; }
+    if(SC_fileText.startsWith('TEXT:')) contentText = SC_fileText.replace('TEXT:','');
+    // If B64 (PDF), we just send subject-based prompt without file content
+  }
+
+  document.getElementById('sc-gen-progress').style.display = 'block';
+  document.getElementById('sc-gen-results').style.display = 'none';
+  document.getElementById('sc-gen-btn').disabled = true;
+  document.getElementById('sc-gen-btn').textContent = '⏳ Processing...';
+
+  var systemMsg = 'You are an expert MCQ creator for Indian competitive exams. Return ONLY a valid JSON array. No markdown, no code blocks, no explanation. Just the raw JSON array starting with [ and ending with ].';
+  var prompt = 'Generate exactly ' + cnt + ' MCQ questions in Hindi language for subject: ' + subjName + '.' +
+    (contentText ? ' Base questions on this content:\n' + contentText.substring(0, 8000) : ' Generate from your knowledge of this subject for Rajasthan competitive exams.') +
+    '\n\nReturn ONLY this JSON format (array of objects):\n[{"q":"प्रश्न?","opts":["विकल्प A","विकल्प B","विकल्प C","विकल्प D"],"ans":0,"exp":"2-3 वाक्य में व्याख्या"}]\nwhere "ans" is the index (0-3) of the correct option. Return nothing else.';
+
+  try{
+    // Try Pollinations AI
+    var res = await fetch('https://text.pollinations.ai/', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        messages:[
+          {role:'system', content: systemMsg},
+          {role:'user', content: prompt}
+        ],
+        model:'openai',
+        jsonMode: true,
+        seed: Math.floor(Math.random() * 99999)
+      })
+    });
+
+    var raw = await res.text();
+    var parsed = SC_parseJSON(raw);
+
+    if(!parsed) throw new Error('No questions generated. Please try again.');
+    if(!Array.isArray(parsed)) throw new Error('Invalid response format. Please try again.');
+    if(!parsed.length) throw new Error('No questions generated. Please try again.');
+
+    SC_generated = parsed.filter(function(q){ return q && q.q && Array.isArray(q.opts) && q.opts.length >= 2; })
+      .map(function(q,i){ return {q:q.q, opts:q.opts, ans:q.ans, exp:q.exp||'', id:Date.now()+i, subject:subj}; });
+
+    if(!SC_generated.length) throw new Error('Questions format invalid. Please try again.');
+
+    document.getElementById('sc-gen-progress').style.display = 'none';
+    document.getElementById('sc-gen-count').textContent = SC_generated.length + ' Questions';
+    var list = document.getElementById('sc-gen-list'); list.innerHTML = '';
+    var L = ['A','B','C','D'];
+    SC_generated.forEach(function(q,i){
+      var d = document.createElement('div');
+      d.style.cssText = 'background:#f8faff;border:1px solid #c5cae9;border-radius:10px;padding:10px;';
+      d.innerHTML = '<p style="font-size:13px;font-weight:600;color:#0d1b3e;margin-bottom:8px;">' + (i+1) + '. ' + q.q + '</p>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">' +
+        q.opts.map(function(o,j){ return '<div style="padding:4px 8px;border-radius:6px;font-size:12px;' + (j===q.ans?'background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;font-weight:700;':'background:#fff;border:1px solid #e0e0e0;') + '"><b>' + L[j] + '.</b> ' + o + '</div>'; }).join('') +
+        '</div>' + (q.exp ? '<div style="margin-top:8px;padding:8px 10px;background:#fff8e1;border-left:3px solid #FFB300;border-radius:6px;font-size:12px;color:#555;"><b>💡 Explanation:</b> ' + q.exp + '</div>' : '');
+      list.appendChild(d);
+    });
+    document.getElementById('sc-gen-results').style.display = 'block';
+
+  } catch(err){
+    document.getElementById('sc-gen-progress').style.display = 'none';
+    alert('❌ ' + err.message);
+  }
+  document.getElementById('sc-gen-btn').disabled = false;
+  document.getElementById('sc-gen-btn').textContent = '🤖 Generate Questions';
+}
+
+// Direct parser for formatted MCQ text (no AI needed)
+// Handles format: 1. Question\n(a) opt\n(b) opt\n(c) opt\n(d) opt\nउत्तर: (b)\nव्याख्या: ...
+function SC_directParse(){
+  var raw = (document.getElementById('sc-text-inp').value || '').trim();
+  if(!raw){ alert('Please paste some text first!'); return; }
+
+  var subj = document.getElementById('sc-mcq-subj').value;
+  var questions = [];
+
+  // Split on question number pattern: 1. or **1. or Q1. or Q.1
+  var blocks = raw.split(/(?=\*{0,2}\s*\d+[\.\)]\s+)/);
+
+  blocks.forEach(function(block){
+    block = block.trim();
+    if(!block) return;
+
+    // Remove bold markdown **
+    block = block.replace(/\*\*/g, '');
+
+    // Extract question text (first line after number)
+    var qMatch = block.match(/^\d+[\.\)]\s+(.+?)(?=\n|\(a\))/si);
+    if(!qMatch) return;
+    var qText = qMatch[1].trim().replace(/\n/g,' ');
+
+    // Extract options (a)(b)(c)(d) — handles both (a) text and a) text
+    var opts = [];
+    var optPattern = /\(([a-dA-D])\)\s*([^\n\(]+)/g;
+    var m;
+    while((m = optPattern.exec(block)) !== null){
+      opts.push(m[2].trim().replace(/,\s*$/, ''));
+    }
+    if(opts.length < 2) return; // skip if no options found
+
+    // Extract answer — उत्तर: (b) or Answer: (b) or सही उत्तर: B
+    var ansIdx = -1;
+    var ansMatch = block.match(/(?:उत्तर|answer|सही उत्तर)\s*[:：]\s*[\(\[]?([a-dA-D])[\)\]]?/i);
+    if(ansMatch){
+      ansIdx = 'abcd'.indexOf(ansMatch[1].toLowerCase());
+    }
+    if(ansIdx < 0 || ansIdx >= opts.length) ansIdx = 0;
+
+    // Extract explanation — व्याख्या: or Explanation:
+    var exp = '';
+    var expMatch = block.match(/(?:व्याख्या|explanation|vyakhya)\s*[:：]\s*([\s\S]+?)(?=\n\n|\n\d+[\.\)]|$)/i);
+    if(expMatch) exp = expMatch[1].trim().replace(/\n/g,' ').replace(/,\s*$/, '');
+
+    // Pad opts to 4 if needed
+    while(opts.length < 4) opts.push('—');
+    opts = opts.slice(0,4);
+
+    questions.push({ q: qText, opts: opts, ans: ansIdx, exp: exp, id: Date.now() + questions.length, subject: subj });
+  });
+
+  if(!questions.length){
+    alert('❌ Could not parse any questions.\nMake sure format is:\n1. Question?\n(a) Option\n(b) Option\nउत्तर: (b)\nव्याख्या: ...');
+    return;
+  }
+
+  SC_generated = questions;
+
+  // Show results
+  document.getElementById('sc-gen-count').textContent = SC_generated.length + ' Questions (Direct Parsed)';
+  var list = document.getElementById('sc-gen-list'); list.innerHTML = '';
+  var L = ['A','B','C','D'];
+  SC_generated.forEach(function(q,i){
+    var d = document.createElement('div');
+    d.style.cssText = 'background:#f8faff;border:1px solid #c5cae9;border-radius:10px;padding:10px;';
+    d.innerHTML = '<p style="font-size:13px;font-weight:600;color:#0d1b3e;margin-bottom:8px;">' + (i+1) + '. ' + q.q + '</p>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">' +
+      q.opts.map(function(o,j){ return '<div style="padding:4px 8px;border-radius:6px;font-size:12px;' + (j===q.ans?'background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;font-weight:700;':'background:#fff;border:1px solid #e0e0e0;') + '"><b>' + L[j] + '.</b> ' + o + '</div>'; }).join('') +
+      '</div>' + (q.exp ? '<div style="margin-top:8px;padding:8px 10px;background:#fff8e1;border-left:3px solid #FFB300;border-radius:6px;font-size:12px;color:#555;"><b>💡 Explanation:</b> ' + q.exp + '</div>' : '');
+    list.appendChild(d);
+  });
+  document.getElementById('sc-gen-results').style.display = 'block';
+}
+
+
+function SC_parseJSON(raw){
+  if(!raw) return null;
+  raw = raw.trim();
+  // Remove markdown code fences
+  raw = raw.replace(/```json/gi,'').replace(/```/g,'').trim();
+
+  // Try direct parse
+  try{
+    var r = JSON.parse(raw);
+    if(Array.isArray(r)) return r;
+    // Object with known keys
+    if(r && typeof r === 'object'){
+      var keys = ['questions','mcqs','data','items','results','quiz'];
+      for(var i=0;i<keys.length;i++){ if(Array.isArray(r[keys[i]])) return r[keys[i]]; }
+      // First array value in object
+      var vals = Object.values(r);
+      for(var j=0;j<vals.length;j++){ if(Array.isArray(vals[j]) && vals[j].length) return vals[j]; }
+    }
+    return null;
+  }catch(e){}
+
+  // Extract JSON array from raw text
+  try{
+    var m = raw.match(/\[[\s\S]*\]/);
+    if(m) return JSON.parse(m[0]);
+  }catch(e){}
+
+  // Extract JSON object, then find array inside
+  try{
+    var m2 = raw.match(/\{[\s\S]*\}/);
+    if(m2){
+      var obj = JSON.parse(m2[0]);
+      if(Array.isArray(obj)) return obj;
+      var keys2 = ['questions','mcqs','data','items','results','quiz'];
+      for(var k=0;k<keys2.length;k++){ if(Array.isArray(obj[keys2[k]])) return obj[keys2[k]]; }
+      var vals2 = Object.values(obj);
+      for(var l=0;l<vals2.length;l++){ if(Array.isArray(vals2[l]) && vals2[l].length) return vals2[l]; }
+    }
+  }catch(e){}
+
+  return null;
+}
+
+
+
+function SC_addAll(){
+  if(!SC_generated.length)return;
+  var subj=document.getElementById('sc-mcq-subj').value;
+  var subjName=document.getElementById('sc-mcq-subj').options[document.getElementById('sc-mcq-subj').selectedIndex].text;
+  var saved={};try{saved=JSON.parse(localStorage.getItem('sc_quizzes')||'{}');}catch(e){}
+  if(!saved[subj])saved[subj]=[];
+  if(!quizData[subj])quizData[subj]=[];
+  SC_generated.forEach(function(q){saved[subj].push(q);quizData[subj].push(q);});
+  localStorage.setItem('sc_quizzes',JSON.stringify(saved));
+  var cnt=document.getElementById('cnt-'+subj);if(cnt)cnt.textContent=quizData[subj].length+' Qs';
+  document.getElementById('sc-add-msg').textContent='🎉 '+SC_generated.length+' questions added to "'+subjName+'" successfully!';
+  document.getElementById('sc-add-msg').style.display='block';
+  SC_generated=[];
+  setTimeout(function(){document.getElementById('sc-gen-results').style.display='none';document.getElementById('sc-add-msg').style.display='none';},3000);
+}
+
+// Load saved data on page load
+function SC_loadSaved(){
+  var pdfs=[];try{pdfs=JSON.parse(localStorage.getItem('sc_pdfs')||'[]');}catch(e){}
+  document.getElementById('sc-pdf-list').innerHTML='';
+  pdfs.forEach(SC_renderPDFCard);
+  SC_renderTickers();
+}
+
+// Keyboard shortcut
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey&&e.shiftKey&&e.key==='A'){e.preventDefault();SC_openAdmin();}
+});
+
+// On page load, inject any saved PDFs into the grid
+(function(){
+  var pdfs=[];try{pdfs=JSON.parse(localStorage.getItem('sc_pdfs')||'[]');}catch(e){}
+  pdfs.forEach(function(pdf){
+    var grid=document.getElementById('pdf-grid');
+    var off=pdf.oprice?Math.round((1-pdf.price/pdf.oprice)*100):0;
+    var d=document.createElement('div');
+    d.className='pdf-card';d.id='pc-'+pdf.id;
+    d.innerHTML='<div class="pdf-thumb" style="background:linear-gradient(135deg,#0d1b3e,#1a3a7c);">'+(pdf.badge?'<span class="pdf-badge">'+pdf.badge+'</span>':'')+'<span class="pdf-thumb-icon">'+pdf.icon+'</span></div><div class="pdf-body"><h3>'+pdf.title+'</h3><p>'+(pdf.desc||'Study Material')+'</p><div class="pdf-price"><span class="price-current">₹'+pdf.price+'</span>'+(pdf.oprice?'<span class="price-old">₹'+pdf.oprice+'</span><span class="price-off">'+off+'% OFF</span>':'')+'</div><button class="btn btn-primary" style="width:100%" onclick="openBuyModal(\''+pdf.title+'\',\'₹'+pdf.price+'\')"><i class="fa-solid fa-cart-shopping"></i> Buy Now</button></div>';
+    grid.appendChild(d);
+  });
+  // Update quiz counts
+  var sq={};try{sq=JSON.parse(localStorage.getItem('sc_quizzes')||'{}');}catch(e){}
+  Object.keys(sq).forEach(function(s){
+    var cnt=document.getElementById('cnt-'+s);
+    var base=quizData[s]?quizData[s].length:0;
+    if(cnt&&sq[s].length)cnt.textContent=(base+sq[s].length)+' Qs';
+  });
+  // CA
+  var cas=[];try{cas=JSON.parse(localStorage.getItem('sc_ca')||'[]');}catch(e){}
+  cas.forEach(SC_insertCA);
+})();
+</script>
+</body>
+</html>
